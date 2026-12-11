@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cove lounge chair, made to order — Orrin</title>
+<meta name="description" content="Cove lounge chair by Orrin. Choose the cloth, the legs and the width, see the final price and order. Made to order in five weeks. Demo project, fictional company.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Cove lounge chair, made to order — Orrin">
+<meta property="og:description" content="Six cloths, four kinds of legs, three widths. The price updates as you choose. Demo project.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://souwerop-lab.github.io/cove-chair/assets/og.jpg">
+<meta property="og:url" content="https://souwerop-lab.github.io/cove-chair/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/chairs/moss.jpg" imagesrcset="assets/chairs/moss-m.jpg 640w, assets/chairs/moss.jpg 1200w" imagesizes="(max-width:900px) 88vw, 45vw" fetchpriority="high">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<link rel="stylesheet" href="style.css?v=mxiod80e">
+</head>
+<body>
+<a class="skip" href="#panel">Skip to the order panel</a>
+
+<header class="top">
+  <a class="logo" href="#chair" aria-label="Orrin, home">Orrin</a>
+  <nav aria-label="Main">
+    <a href="#details">Details</a><a href="#build">How it is made</a><a href="#delivery">Delivery</a><a href="#faq">Questions</a>
+  </nav>
+  <a class="contact" href="mailto:hello@orrin.example" aria-label="Email the workshop, hello@orrin.example"><span class="c-full">hello@orrin.example</span><span class="c-short">Contact</span></a>
+</header>
+
+<main>
+<noscript><style>.view,.sum,.btn-buy,.bar,.panel-foot,.swatch-line{display:none!important}</style><p style="padding:20px var(--pad);background:var(--soft)">The configurator needs JavaScript. Cove: from $890, made to order in five weeks, delivery included. Cloths: oat bouclé, sage linen, moss wool, dusk wool, plum velvet, cognac leather.</p></noscript>
+<section class="hero" id="chair" aria-labelledby="h1">
+  <div class="stage-col">
+    <div class="hero-copy">
+      <h1 id="h1">The Cove chair.</h1>
+      <p>Made to order in five weeks. From $890 (Compact, oat bouclé, oak legs). Ships in the US.</p>
+    </div>
+
+    <div class="stage">
+    <div class="view" id="view" role="radiogroup" aria-label="View">
+      <button type="button" role="radio" aria-checked="true" data-view="photo" class="on">Photo</button>
+      <button type="button" role="radio" aria-checked="false" data-view="3d" tabindex="-1">Turn in 3D</button>
+    </div>
+    <div class="car" id="car" role="group" aria-roledescription="carousel" aria-label="Cove in six cloths" tabindex="0">
+      <div class="car-track" id="car-track"><div class="slide" style="width:min(100%,420px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%)"><img src="assets/chairs/moss.jpg" alt="Cove in Moss wool with natural oak legs" width="1200" height="1200"></div></div>
+      <div class="v3d" id="v3d" hidden role="img" aria-label="Interactive 3D view of the Cove chair in your chosen cloth, legs and width. Drag sideways to turn it."><p class="v3d-hint" id="v3d-hint" aria-hidden="true">Loading 3D…</p></div>
+      <svg class="dim" id="dim" viewBox="0 0 100 100" aria-hidden="true"></svg>
+    </div>
+    </div>
+
+    <div class="angles" id="angles" role="radiogroup" aria-label="Angle"></div>
+
+    <div class="car-ctrl">
+      <button class="arr" type="button" id="prev" aria-label="Previous cloth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+      <div class="prog" id="prog" role="radiogroup" aria-label="Cloth"></div>
+      <button class="arr" type="button" id="next" aria-label="Next cloth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel" aria-labelledby="h-panel">
+    <h2 class="panel-h" id="h-panel">Your chair <span class="more" aria-hidden="true">Legs and width below ↓</span></h2>
+
+    <div class="row">
+      <img class="row-img js-thumb" src="assets/chairs/moss-s.jpg" alt="" width="160" height="160">
+      <div class="row-main">
+        <div class="row-top"><span class="row-k">Cloth</span><span class="row-d js-fabric-delta"></span></div>
+        <p class="row-v js-fabric-name"></p>
+        <div class="dots" role="radiogroup" aria-label="Cloth" id="dots-fabric"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-main">
+        <div class="row-top"><span class="row-k">Legs</span><span class="row-d js-legs-delta"></span></div>
+        <p class="row-v js-legs-name"></p>
+        <div class="dots" role="radiogroup" aria-label="Legs" id="opts-legs"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-main">
+        <div class="row-top"><span class="row-k">Width</span><span class="row-d js-size-dims"></span></div>
+        <div class="seg" role="radiogroup" aria-label="Width" id="seg-size"></div>
+      </div>
+    </div>
+
+    <ul class="perks">
+      <li>Free delivery in the continental US, two people carry it in</li>
+      <li>100 nights to decide, free return</li>
+      <li>Five-year guarantee on the frame</li>
+    </ul>
+    <p class="swatch-line">Unsure about the colour? <button type="button" class="link js-samples">Get free swatches</button></p>
+
+    <div class="sum">
+      <div class="sum-l">
+        <p>Total, delivery included</p>
+        <small>Ships by <span class="js-ship"></span></small>
+        <small class="nb">3–⁠5 days to your door</small>
+      </div>
+      <output class="sum-p js-price" aria-live="polite"></output>
+    </div>
+    <button class="btn btn-buy js-order" type="button">Order this chair <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    <p class="panel-foot">100 nights to decide. Free return.</p>
+  </aside>
+</section>
+
+<section class="details" id="details" aria-labelledby="h-details">
+  <div class="det-head">
+    <h2 id="h-details">Details</h2>
+    <p>Pick a part to zoom in.</p>
+  </div>
+  <div class="det-grid">
+    <figure class="det-fig" id="det-fig">
+      <div class="det-zoom" id="det-zoom"><i class="floor" aria-hidden="true"></i><img id="det-img" src="assets/chairs/moss.jpg" alt="Cove in Moss wool with natural oak legs" width="1200" height="1200" decoding="async"></div>
+      <figcaption class="det-cap" id="det-cap" aria-live="polite"></figcaption>
+      <button type="button" class="det-back" id="det-back" tabindex="-1" aria-label="Back to the whole chair, all details">← All details</button>
+    </figure>
+    <div class="det-side">
+      <ol class="det-list" id="det-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="build" id="build" aria-labelledby="h-build">
+  <div class="split">
+    <img src="assets/workshop.jpg" srcset="assets/workshop-m.jpg 800w, assets/workshop.jpg 1536w" sizes="(max-width:900px) 100vw, 50vw" alt="The workshop: a roll of moss wool and the shell of a Cove with the cloth stapled on" width="1536" height="1024" loading="lazy">
+    <div class="split-text">
+      <h2 id="h-build">How it is made</h2>
+      <p>We start a chair only when the order comes in. Five weeks to dispatch, six for leather.</p>
+      <ol class="steps">
+        <li><b>Week 1</b><span>We cut your cloth from the roll and label it with your order code.</span></li>
+        <li><b>Week 2</b><span>We glue the beech frame and sand the curved shell by hand.</span></li>
+        <li><b>Week 3</b><span>Upholstery: we fill and sew the seat and the back cushion.</span></li>
+        <li><b>Week 4</b><span>We fit your legs and sew a cloth tag inside the shell.</span></li>
+        <li><b>Week 5</b><span>One person checks the seams against your order. The chair ships.</span></li>
+      </ol>
+      <figure class="maker"><img src="assets/people/tom.jpg" alt="Tom, the upholsterer, checking a seam (example photo)" width="72" height="72" loading="lazy"><figcaption><b>Tom Reyes, upholsterer</b><span>Checks every seam in week five and signs the cloth tag. <em class="ex">Example</em></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="delivery" id="delivery" aria-labelledby="h-delivery">
+  <div class="split split-r">
+    <img src="assets/room-moss.jpg" srcset="assets/room-moss-m.jpg 800w, assets/room-moss.jpg 1536w" sizes="(max-width:900px) 100vw, 50vw" alt="Cove in moss wool with oak legs in a living room, a walnut side table beside it" width="1536" height="1024" loading="lazy">
+    <div class="split-text">
+      <h2 id="h-delivery">Delivery and 100 nights</h2>
+      <dl class="facts">
+        <div><dt>Delivery</dt><dd>Free to your door in the continental US, two people carry it in. We do not ship outside the US yet. Prices are in US dollars.</dd></div>
+        <div><dt>100 nights</dt><dd>Keep it for up to 100 nights. If it does not suit the room, we collect it and refund the full price.</dd></div>
+        <div><dt>Swatches</dt><dd>Up to three cloth samples, free, by mail in the US within four days.</dd></div>
+        <div><dt>Guarantee</dt><dd>Five years on the frame.</dd></div>
+      </dl>
+      <button class="btn btn-line js-samples" type="button">Get free swatches</button>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews" aria-labelledby="h-rev">
+  <h2 id="h-rev">What owners say <span class="ex">Example reviews</span></h2>
+  <div class="rev-grid">
+    <figure><blockquote>The moss wool is darker in the room than on the screen, and better for it. I ordered the swatches first and held them against our curtains for a weekend.</blockquote><figcaption><img class="rev-ph" src="assets/people/hannah.jpg" alt="Hannah, a reviewer in her living room (example photo)" width="96" height="96" loading="lazy"><span>Hannah, Portland, OR · Moss wool, oak · bought in March · example</span></figcaption></figure>
+    <figure><blockquote>It came in two boxes and went up our third-floor stairs without a scratch. The seams are even all the way round and the cloth tag is sewn inside the shell, as promised.</blockquote><figcaption><span>Jonas, Austin, TX · Dusk wool, walnut · bought in May · example</span></figcaption></figure>
+    <figure><blockquote>Wide was the right call for the reading corner: I sit sideways with my legs up. I kept it past the first week and never thought about the return.</blockquote><figcaption><span>Maren, Minneapolis, MN · Oat bouclé, brass · bought in June · example</span></figcaption></figure>
+  </div>
+  </section>
+
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <h2 id="h-faq">Questions</h2>
+  <div class="faq-list">
+    <details><summary>Will the cloth look the same as on screen?</summary><p>Close, but screens differ. Request free swatches and hold them where the chair will stand. You can change the cloth until it is cut in week one.</p></details>
+    <details><summary>Can I get a width between the three sizes?</summary><p>Not at the moment. Compact, Standard and Wide cover 70 to 93 cm. Write your space in the order note and we will tell you which one fits.</p></details>
+    <details><summary>The photos show oak legs. What do the others look like?</summary><p>Same shape, other material: smoked walnut, matte black steel or brushed brass. We send a photo of your chair before it ships.</p></details>
+    <details><summary>How do I clean it?</summary><p>Wool and bouclé: brush and spot-clean. Linen: vacuum and blot spills. Velvet: brush with the pile. Leather: wipe, condition once a year.</p></details>
+    <details><summary>When do I pay?</summary><p>When you order. During the 100 nights the refund is the full price, delivery included.</p></details>
+  </div>
+</section>
+
+<section class="final" id="order-sec" aria-labelledby="h-final">
+  <img class="final-img js-thumb" src="assets/chairs/moss-s.jpg" alt="" width="160" height="160">
+  <div class="final-text">
+    <h2 id="h-final">Your Cove</h2>
+    <p><span class="js-fabric-name"></span>, <span class="js-legs-name"></span>, <span class="js-size-name"></span> <span class="js-size-w"></span></p>
+  </div>
+  <output class="final-p js-price"></output>
+  <button class="btn btn-buy js-order" type="button">Order this chair</button>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="#chair">Orrin</a>
+  <p class="demo">Demo project, fictional company. Prices, delivery terms, the 100-night trial and the guarantee are examples. No payment is taken and no order is sent.</p>
+  <p class="small">Orrin Workshop (fictional) · 14 Mill Street, Providence, RI · <a href="mailto:hello@orrin.example">hello@orrin.example</a> · Mon–Fri 9–⁠5 ET</p>
+  <p class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · Product photos and people generated for this demo. Font: Hanken Grotesk (OFL).</p>
+</footer>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <span class="bar-sum"><span class="bar-l1"><span class="js-fabric-name"></span> · <span class="js-size-name"></span></span><small>100 nights, free return</small></span>
+  <output class="js-price"></output>
+  <button class="btn btn-buy js-order" type="button" tabindex="-1">Order</button>
+</div>
+
+<dialog id="order" aria-labelledby="o-title">
+  <form method="dialog" id="o-form" novalidate>
+    <button class="x" type="button" id="o-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="o-grid">
+      <aside class="o-sum">
+        <img class="js-thumb o-chair" src="assets/chairs/moss-s.jpg" alt="" width="160" height="160">
+        <h2 id="o-title">Your Cove</h2>
+        <div class="o-sw"><p>Up to three cloths, free, by mail in the US within four days. No chair is ordered.</p><ul class="o-swl"></ul></div>
+        <dl class="o-chair">
+          <div><dt>Cloth</dt><dd class="js-fabric-name"></dd></div>
+          <div><dt>Legs</dt><dd class="js-legs-name"></dd></div>
+          <div><dt>Width</dt><dd><span class="js-size-name"></span> <span class="js-size-w"></span></dd></div>
+          <div><dt>Ships by</dt><dd class="js-ship"></dd></div>
+          <div><dt>Order code</dt><dd class="js-code"></dd></div>
+        </dl>
+        <div class="o-total o-chair"><span>Total</span><output class="js-price"></output></div>
+      </aside>
+      <div class="o-fields">
+        <p class="o-lead" id="o-lead">No payment is taken in this demo.</p>
+        <label>Full name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Country
+          <select name="country" required autocomplete="country-name"><option value="">Choose…</option><option selected>United States</option></select>
+        </label>
+        <label>Delivery address (continental US)<textarea name="address" rows="2" autocomplete="street-address" required></textarea></label>
+        <label>Note for the workshop (optional)<textarea name="note" rows="2" placeholder="Space width, stairs, floor…"></textarea></label>
+        <label class="check"><input type="checkbox" name="terms" required> I understand this is a demo and nothing is charged or shipped.</label>
+        <p class="err" id="o-err" role="alert" hidden></p>
+        <button class="btn btn-buy" type="submit" id="o-submit">Place demo order</button>
+      </div>
+    </div>
+  </form>
+  <div class="o-done" id="o-done" hidden>
+    <button class="x" type="button" id="o-close2" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="o-done-h">Order received</h2>
+    <p id="o-done-p">We would email <b id="o-mail"></b> the date your cloth is cut. Planned dispatch: <b class="js-ship"></b>. This is a demo, so nothing was sent or charged.</p>
+    <button class="btn btn-line" type="button" id="o-again">Back to the chair</button>
+  </div>
+</dialog>
+
+<script type="module" src="app.js?v=mxiod80e"></script>
+<noscript><p style="padding:24px">Cove: from $890, made to order in five weeks. The configurator needs JavaScript.</p></noscript>
+</body>
+</html>

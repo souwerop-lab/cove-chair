@@ -1,0 +1,1 @@
+{ "default": "v3", "v3": { "geometry": "chair-v3-geo.bin.gz", "pc": "chair-v3-pc.glb", "phone": "chair-v3-m.glb", "source": "assets/incoming/chair-v3.glb", "tool": "tools/opt-glb3.mjs" }, "v2": { "file": "chair.glb", "note": "прежняя модель, открывается по ?model=v2" }, "comment": "Tripo. viewer.js выбирает файл текстур по устройству и распаковывает геометрию (gzip + дельты)." }
